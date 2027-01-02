@@ -1,89 +1,78 @@
-<p align="center"><img src="public/logo.svg" width="112" alt="Guppy"></p>
+<p align="center">
+  <img src="src-tauri/icons/icon.png" width="96" alt="Guppy for Windows">
+</p>
 
-# Guppy for Windows
+<h1 align="center">Guppy for Windows</h1>
 
-A clean, minimal YouTube downloader for Windows. Paste a link, pick **Video** or **Audio**, and download. Guppy can also convert audio and video files on your PC into common audio formats.
+<p align="center">
+  A clean, minimal YouTube downloader and local audio converter for Windows, built with Tauri v2 and React.
+</p>
 
-There's also [Guppy for Mac](https://github.com/duck28/guppy-for-mac), which does the same things.
+<p align="center">
+  <a href="https://github.com/duck28/guppy-for-windows/releases/latest"><img src="https://img.shields.io/github/v/release/duck28/guppy-for-windows?style=flat-square" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
+  <a href="https://guppy.rollando.dev"><img src="https://img.shields.io/badge/website-guppy.rollando.dev-111111?style=flat-square" alt="Website"></a>
+  <a href="https://github.com/duck28/guppy-for-windows/wiki"><img src="https://img.shields.io/badge/docs-GitHub%20Wiki-2ea44f?style=flat-square" alt="Wiki Docs"></a>
+</p>
 
-## Features
+<p align="center">
+  <a href="https://github.com/sponsors/duck28"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
+  <a href="https://buymeacoffee.com/rollando"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
+</p>
 
-- **Video:** MP4, MKV or WebM, from 360p up to 4K. MP4 prefers H.264/AAC so it plays everywhere.
-- **Audio:** MP3, M4A (AAC), Opus (128–320 kbps), or lossless FLAC and WAV.
-- **Playlists:** a playlist link puts every video in the queue.
-- **Convert files:** drop audio or video files on the window to convert them to the selected audio format.
-- **Cover art and tags:** title, artist, chapters and the thumbnail are embedded (can be turned off in Settings).
-- **Queue:** two downloads run at a time, with progress, speed and time left. You can cancel, retry, play or show any download in Explorer.
-- **Clipboard:** a YouTube link on the clipboard is picked up when you switch to Guppy.
+<p align="center"><img src="assets/demo.gif" alt="Guppy for Windows demo" width="840" /></p>
 
-Guppy downloads with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and converts with [FFmpeg](https://ffmpeg.org). It uses copies already on the PC (winget, Scoop, Chocolatey, pip, PATH). If none are found, **Set Up** downloads them once into `%LOCALAPPDATA%\Guppy\bin`. **Settings › Update** gets the newest yt-dlp, which usually fixes downloads after YouTube changes something.
+## What is Guppy for Windows?
 
-Only download content you have the right to.
+Guppy is a fast, clutter-free Windows app for downloading YouTube videos and audio and converting local media files. Paste a link, choose **Video** or **Audio**, and download. Powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org), it automatically uses copies already on your PC (winget, Scoop, Chocolatey, pip, or PATH) or downloads them in one click via **Set Up**, with **Settings › Update** to keep `yt-dlp` up to date.
 
-## Download and install
+On macOS? Check out [Guppy for Mac](https://github.com/duck28/guppy-for-mac), which does the same things.
 
-Requires Windows 10 or 11 (64-bit) with the WebView2 runtime, which Windows 11 already has (the installer adds it on Windows 10 if needed).
+> Please only download content you have the right to download.
 
-Download one of these from the [latest release](https://github.com/duck28/guppy-for-windows/releases/latest):
+## Key Features
 
-- `Guppy_<version>_x64-setup.exe`: installer for your user account, no administrator rights needed (recommended).
-- `Guppy_<version>_x64_en-US.msi`: Windows Installer package, for installing with administrator rights or deploying to several PCs.
+- **Video Downloads:** Save MP4, MKV, or WebM from 360p up to 4K. MP4 prefers H.264/AAC for broad playback compatibility.
+- **Audio Extraction:** Download directly as MP3, M4A (AAC), Opus (128–320 kbps), or lossless FLAC and WAV.
+- **Playlist Support:** Paste a playlist link to add every video to the queue.
+- **Local File Converter:** Drag and drop audio or video files onto the window to convert them to your chosen audio format.
+- **Cover Art & Metadata:** Automatically embeds title, artist, chapters, and thumbnail (optional in Settings).
+- **Download Queue:** Runs two downloads concurrently with live progress, speed, and time remaining—cancel, retry, play, or reveal any file in Explorer.
+- **Smart Clipboard:** Picks up a YouTube link on your clipboard when you switch to Guppy.
 
-### The installers are not code-signed
+## Download & Install
 
-The installers aren't signed with a code-signing certificate, so Windows doesn't know who published them:
+Requires **Windows 10 or 11 (64-bit)** with the WebView2 runtime (already included in Windows 11; installed automatically on Windows 10 if needed).
 
-- Your browser may say the file *isn't commonly downloaded*. In Edge, choose **⋯ › Keep**, then **Show more › Keep anyway**.
-- When you run it, Microsoft Defender SmartScreen shows **Windows protected your PC**. Click **More info**, then **Run anyway**.
+Download an installer from the [latest release](https://github.com/duck28/guppy-for-windows/releases/latest):
 
-### Verify a download
+- `Guppy_<version>_x64-setup.exe` — per-user installer, no administrator rights needed (recommended)
+- `Guppy_<version>_x64_en-US.msi` — Windows Installer package for administrator or multi-PC installs
 
-Every release file is attested by the GitHub Actions run that built it ([build provenance](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations)). With the [GitHub CLI](https://cli.github.com):
+> **First run (unsigned installer):** Installers are not code-signed. Your browser may warn that the file isn't commonly downloaded (in Edge: **⋯ › Keep › Show more › Keep anyway**), and Microsoft Defender SmartScreen may show **Windows protected your PC**—click **More info**, then **Run anyway**.
+
+**Verify a download:** Every release installer includes GitHub build provenance attestation. Verify with the [GitHub CLI](https://cli.github.com):
 
 ```powershell
-gh attestation verify Guppy_1.0.0_x64-setup.exe --repo duck28/guppy-for-windows
+gh attestation verify Guppy_<version>_x64-setup.exe --repo duck28/guppy-for-windows
 ```
 
-## Build from source
+## Documentation
 
-Built with [Tauri 2](https://tauri.app): a Rust backend (`src-tauri/`) and a React 19 + TypeScript + Vite interface (`src/`), the Inter font and Lucide icons.
+Technical documentation, architecture notes, and contributor guides live in the [GitHub Wiki](https://github.com/duck28/guppy-for-windows/wiki):
 
-Requires Node.js 22+, Rust (`winget install Rustlang.Rustup`) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) (Microsoft C++ Build Tools, WebView2).
+- [Home](https://github.com/duck28/guppy-for-windows/wiki/Home) — Documentation overview and links
+- [Architecture](https://github.com/duck28/guppy-for-windows/wiki/Architecture) — Tauri v2 + React layout, tool discovery, CSP, and privacy
+- [Building from Source](https://github.com/duck28/guppy-for-windows/wiki/Building-from-Source) — Prerequisites, dev mode, production builds, and NSIS/MSI packaging
+- [Development and Testing](https://github.com/duck28/guppy-for-windows/wiki/Development-and-Testing) — Cargo tests, CI workflow, and release process
 
-```powershell
-npm install
-npx tauri build
-```
+## Support
 
-The installers are written to `src-tauri/target/release/bundle/` (`nsis/*-setup.exe` and `msi/*.msi`).
+Guppy is free and open source. If you find it useful, consider supporting its development:
 
-- `npx tauri dev` runs the app with live reload.
-- `npm run dev` opens the interface in a browser with a simulated backend; `http://localhost:1420/#setup` simulates the first launch.
-- `cargo test` (in `src-tauri/`) runs the unit tests. `cargo test -- --ignored` also downloads a short video with the real yt-dlp and FFmpeg.
-- The [build workflow](.github/workflows/build.yml) builds and tests every push to `main` and every pull request.
-
-After changing `public/logo.svg`, render it to a 1024 px PNG and run `npx tauri icon <png> -o src-tauri/icons`.
-
-## Releasing
-
-1. Set the same new version (for example `1.0.1`) in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, and build once so `Cargo.lock` and `package-lock.json` follow.
-2. Commit, then push a tag that matches the version with a `v` in front:
-   ```powershell
-   git tag v1.0.1; git push origin v1.0.1
-   ```
-3. The [release workflow](.github/workflows/release.yml) checks that the tag matches all three versions, runs the tests, builds both installers on a Windows runner, attests them, and creates a **draft** release. Review it on GitHub and publish it.
-
-## Code
-
-| Part | File |
-| --- | --- |
-| Finding, installing and running yt-dlp/FFmpeg | `src-tauri/src/tools.rs` |
-| Video info and downloads (yt-dlp) | `src-tauri/src/ytdlp.rs` |
-| File conversion (FFmpeg) | `src-tauri/src/convert.rs` |
-| Tauri commands | `src-tauri/src/lib.rs` |
-| App state and queue | `src/model/GuppyModel.ts` |
-| Interface | `src/ui/` and `src/styles.css` (white and orange) |
-| Logo | `public/logo.svg` (app icons in `src-tauri/icons/` are generated from it) |
+- [Sponsor on GitHub](https://github.com/sponsors/duck28)
+- [Buy Me a Coffee](https://buymeacoffee.com/rollando)
 
 ## License
 
